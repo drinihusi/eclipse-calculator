@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solar Eclipse Visibility Calculator</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" integrity="sha512-+jV2w3cUpKzQf1n2jX9c+v0rQOeT0YFjdVmp0pt0GxE5j7u1w5pK0sUo2jUKQGqkJQkq4KQfDPV5oYJQ4kn2Sg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+</head>
+<body>
+    <header>
+        <h1>Solar Eclipse Visibility Calculator</h1>
+        <p>Explore upcoming solar eclipses and check if you are inside the path of totality.</p>
+    </header>
+
+    <main>
+        <section class="controls">
+            <label for="lat">Latitude</label>
+            <input id="lat" type="number" step="0.0001" placeholder="e.g., 37.7749" />
+            <label for="lon">Longitude</label>
+            <input id="lon" type="number" step="0.0001" placeholder="e.g., -122.4194" />
+            <button id="checkBtn">Check Visibility</button>
+            <span id="result" class="result"></span>
+        </section>
+
+        <section class="viz">
+            <svg id="map" width="900" height="520" role="img" aria-label="World map with eclipse paths"></svg>
+        </section>
+    </main>
+
+    <script src="/static/js/pointInPolygon.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+
+
